@@ -438,3 +438,75 @@ footer {
 .cmd-opt-desc {
   color: rgba(243, 246, 251, 0.82);
 }
+
+.pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+  align-items: start;
+}
+
+.pool-box {
+  margin-bottom: 0;
+}
+
+.pool-content {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.9rem;
+}
+
+.pool-boss-grid {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.pool-group {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+}
+
+.pool-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.45rem;
+}
+
+.pool-beast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+}
+
+/* Egg Tier Colors */
+.tier-6h { color: #38bdf8; }
+.tier-12h { color: #fbbf24; }
+.tier-24h { color: #c084fc; }
+
+/* Boss Type Colors */
+.boss-normal { color: #cbd5e1; }
+.boss-fire { color: #fb7185; }
+.boss-water { color: #38bdf8; }
+.boss-electric { color: #facc15; }
+.boss-grass { color: #4ade80; }
+.boss-ice { color: #67e8f9; }
+.boss-fighting { color: #f97316; }
+.boss-poison { color: #c084fc; }
+.boss-ground { color: #d97706; }
+.boss-flying { color: #93c5fd; }
+.boss-psychic { color: #f472b6; }
+.boss-bug { color: #a3e635; }
+.boss-rock { color: #d6b88c; }
+.boss-ghost { color: #a78bfa; }
+.boss-dragon { color: #818cf8; }
+.boss-dark { color: #94a3b8; }
+.boss-steel { color: #cbd5e1; }
+.boss-fairy { color: #f9a8d4; }
