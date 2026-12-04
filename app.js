@@ -12,20 +12,68 @@ document.getElementById("announcementList").innerHTML = ANNOUNCEMENTS.map(a => `
 const playerCommands = COMMANDS.filter(c => c.category !== "Admin");
 const adminCommands = COMMANDS.filter(c => c.category === "Admin");
 
+function escapeHtml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderOptionsBlock(optionsStr) {
+  if (!optionsStr || optionsStr.trim().toLowerCase() === "none") {
+    return "";
+  }
+
+  const rows = optionsStr
+    .split("•")
+    .map(part => part.trim())
+    .filter(Boolean)
+    .map(part => {
+      const colonIdx = part.indexOf(":");
+      if (colonIdx === -1) {
+        return `<li class="cmd-option-row"><span class="cmd-opt-desc">${escapeHtml(part)}</span></li>`;
+      }
+
+      const rawKey = part.slice(0, colonIdx).trim();
+      const rawDesc = part.slice(colonIdx + 1).trim();
+
+      const reqMatch = rawKey.match(/^(.*?)\s*(\((?:required|optional[^\)]*)\))$/i);
+      const optName = reqMatch ? reqMatch[1].trim() : rawKey;
+      const optTag = reqMatch ? reqMatch[2].trim() : "";
+
+      return `
+        <li class="cmd-option-row">
+          <code class="cmd-opt-name">${escapeHtml(optName)}</code>
+          ${optTag ? `<span class="cmd-opt-req">${escapeHtml(optTag)}</span>` : ""}
+          <span class="cmd-opt-desc">— ${escapeHtml(rawDesc)}</span>
+        </li>
+      `;
+    })
+    .join("");
+
+  return `
+    <div class="cmd-options-box">
+      <div class="cmd-options-label">Options</div>
+      <ul class="cmd-options-list">${rows}</ul>
+    </div>
+  `;
+}
+
 function formatCommandCards(items, emptyMessage) {
   return items.length
     ? items.map(c => `
       <div class="cmd-item">
         <div class="announcement-meta">
-          <span class="tag">${c.category || "Player"}</span>
-          ${c.perm ? `<span class="tag warn">${c.perm}</span>` : ""}
+          <span class="tag">${escapeHtml(c.category || "Player")}</span>
+          ${c.perm ? `<span class="tag warn">${escapeHtml(c.perm)}</span>` : ""}
         </div>
-        <div class="cmd-name">${c.name}</div>
-        <div class="cmd-desc">${c.desc}</div>
-        <div class="cmd-options"><strong>Options:</strong> ${c.options}</div>
+        <div class="cmd-name">${escapeHtml(c.name)}</div>
+        <div class="cmd-desc">${escapeHtml(c.desc)}</div>
+        ${renderOptionsBlock(c.options)}
       </div>
     `).join("")
-    : `<div class="card"><p>${emptyMessage}</p></div>`;
+    : `<div class="card"><p>${escapeHtml(emptyMessage)}</p></div>`;
 }
 
 function renderCommands(filter = "") {
@@ -37,7 +85,7 @@ function renderCommands(filter = "") {
     c.name.toLowerCase().includes(q) ||
     (c.category && c.category.toLowerCase().includes(q)) ||
     c.desc.toLowerCase().includes(q) ||
-    c.options.toLowerCase().includes(q)
+    (c.options && c.options.toLowerCase().includes(q))
   );
   cmdListEl.innerHTML = formatCommandCards(
     matches,
