@@ -29,6 +29,9 @@ function formatCommandCards(items, emptyMessage) {
 }
 
 function renderCommands(filter = "") {
+  const cmdListEl = document.getElementById("cmdList");
+  if (!cmdListEl) return;
+
   const q = filter.trim().toLowerCase();
   const matches = playerCommands.filter(c =>
     c.name.toLowerCase().includes(q) ||
@@ -36,7 +39,7 @@ function renderCommands(filter = "") {
     c.desc.toLowerCase().includes(q) ||
     c.options.toLowerCase().includes(q)
   );
-  document.getElementById("cmdList").innerHTML = formatCommandCards(
+  cmdListEl.innerHTML = formatCommandCards(
     matches,
     "No matching commands found."
   );
@@ -54,7 +57,7 @@ function renderAdminCommands() {
     : "";
 }
 
-document.getElementById("cmdSearch").addEventListener("input", e => renderCommands(e.target.value));
+document.getElementById("cmdSearch")?.addEventListener("input", e => renderCommands(e.target.value));
 document.getElementById("admin-commands-toggle")?.addEventListener("change", renderAdminCommands);
 
 renderCommands();
