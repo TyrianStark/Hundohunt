@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HundoHunt — Text-Based Creature Catching &amp; Battle Bot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge">HH</span>
+        <span>HundoHunt</span>
+      </a>
+      <nav>
+        <a href="#announcements">Announcements</a>
+        <a href="#features">Features</a>
+        <a href="#commands">Commands</a>
+        <a href="#faq">FAQ</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-eyebrow">Text-Based Discord Creature Game</span>
+      <h1>Catch Beasts, Hunt Hundos, and Build Your Squad</h1>
+      <p>
+        A text-based creature-catching and battle bot for Discord. Catch wild spawns, track IVs and size records,
+        farm Family XP with <code>/squad</code>, transfer duplicates for Type Shards, and catch up on every bot update here.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID_PLACEHOLDER" target="_blank" rel="noopener">
+          Invite HundoHunt
+        </a>
+        <a class="btn btn-secondary" href="https://discord.gg/YOUR_SUPPORT_SERVER_PLACEHOLDER" target="_blank" rel="noopener">
+          Support Server &amp; Feedback
+        </a>
+      </div>
+    </section>
+
+    <section id="announcements">
+      <div class="section-header">
+        <h2>Announcements &amp; Updates</h2>
+        <p class="section-sub">
+          Every <code>/announce</code> post in one place so updates don't get buried by frequent wild spawns.
+        </p>
+      </div>
+      <div id="announcementList" class="announcement-list"></div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="section-header">
+        <h2>How to Play &amp; Core Features</h2>
+        <p class="section-sub">Everything you need to know to catch, train, hatch, and battle in HundoHunt.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Wild Spawns &amp; Breakout Battles</h3>
+          <ul>
+            <li>Wild Beasts spawn periodically in the server's spawn channel—click <strong>Catch</strong> before the spawn expires.</li>
+            <li>Catch odds depend on the Beast's <strong>level</strong> and your <strong>Family XP</strong> for that species.</li>
+            <li>If a Beast breaks out, send one of your Beasts to battle it (6h battle cooldown per Beast). Win the battle to secure the catch!</li>
+            <li>Save up to 6 preferred families in <code>/squad</code> to prioritize them during breakout battles and farm Family XP faster.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. IVs, BP, Radiants &amp; Size Records</h3>
+          <ul>
+            <li><strong>IVs (0–31 per stat • 186 max / 100%):</strong> Hidden stat potential. 186/186 (100%) is a prized <strong>Hundo</strong>; 0% is a <strong>Nundo</strong>.</li>
+            <li><strong>BP (Battle Power):</strong> Overall combat strength calculated from species, level, IVs, and Nature.</li>
+            <li><strong>Radiants (✨):</strong> Rare special variants with distinct sparkle status.</li>
+            <li><strong>6 Size Records:</strong> showcases typically feature : Shortest, Tallest, Lightest, Heaviest, Smallest, and Biggest of your collection.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3. Family XP &amp; Evolutions</h3>
+          <ul>
+            <li>Every catch in an evolution line adds shared <strong>Family XP</strong>, raising levels across that entire family.</li>
+            <li>Use <code>/evolvable</code> to see Beasts that have enough <strong>Family XP</strong> and meet the level requirement to evolve—individually or all at once.</li>
+            <li>Most slash commands reply ephemerally (only visible to you) so the spawn channel stays clean.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>4. Eggs &amp; Hatchers</h3>
+          <ul>
+            <li>Hold up to <strong>10 Eggs</strong> across <strong>6h</strong>, <strong>12h</strong>, and <strong>24h</strong> tiers.</li>
+            <li>Every hatched Beast starts at <strong>Lv. 20</strong> with an <strong>80%+ IV floor (25–31 per stat)</strong> and <strong>1/64 Radiant odds</strong>.</li>
+            <li>Includes 1 permanent infinite <code>1x</code> hatcher plus single-use fast hatchers (<code>2x</code>, <code>3x</code>, <code>6x</code>).</li>
+            <li><strong>Current Egg Pools:</strong>
+              <br />• <em>6h:</em> Bulbasaur (28%), Charmander (28%), Squirtle (28%), Gastly (10%), Pinsir (6%)
+              <br />• <em>12h:</em> Eevee (25%), Pikachu (25%), Machop (20%), Abra (20%), Onix (10%)
+              <br />• <em>24h:</em> Snorlax (30%), Lapras (25%), Dratini (20%), Aerodactyl (15%), Electabuzz (10%)
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>5. Automated Showcases</h3>
+          <ul>
+            <li>Scheduled <strong>everyday</strong> in dedicated threads with randomized judging criteria combinations.</li>
+            <li>Click <strong>Enter the showcase</strong> in the thread to submit an eligible Beast.</li>
+            <li><strong>Rewards:</strong> 1st wins a <code>6x</code> fast hatcher, 2nd wins <code>3x</code>, 3rd wins <code>2x</code>, and every participant gets a 6h/12h/24h Egg.</li>
+            <li>Top-3 winners enter a <strong>30-day Showcase cooldown</strong> (separate from the 6-hour catch-battle cooldown).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>6. Type Shards &amp; 6v1 Boss Battles</h3>
+          <ul>
+            <li>Use <code>/transfer</code> on spare Beasts to earn Type Shards (mono-type gives 100% of that type; dual-type rolls 50/50).</li>
+            <li>Every <strong>25 shards</strong> of a type mints a <strong>Boss Battle Pass</strong> (check progress with <code>/shards</code>).</li>
+            <li>Challenge heavy-hitting <strong>2x HP Type Bosses</strong> with your top 6 Beasts.</li>
+            <li><strong>Victory:</strong> Catch the Boss at <strong>Lv. 20</strong> with a <strong>25+ IV floor (~80%+)</strong>, <strong>1/64 Radiant rate</strong>, and <strong>5,000 Family XP</strong> (500 Family XP on defeat).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    
+    
+    <section id="commands">
+      <div class="section-header">
+        <h2>Slash Commands</h2>
+        <p class="section-sub">Search by command name, option, cog, or feature.</p>
+      </div>
+      <input id="cmdSearch" class="search-bar" type="search" placeholder="Search commands or options (e.g., setspawn, leaderboard, transfer, squad)..." />
+      <div id="cmdList" class="cmd-list"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p class="section-sub">Common questions about catching, battling, eggs, and transfers.</p>
+      </div>
+      <details>
+        <summary>Why is it worth catching duplicate Beasts?</summary>
+        <p>Catching duplicates builds shared <strong>Family XP</strong> (which levels up that entire evolution line and makes future catches of that species easier), gives you more rolls for Hundos (100% IV), Radiants, and 6 size records, and provides spare Beasts to <code>/transfer</code> for Type Shards.</p>
+      </details>
+      <details>
+        <summary>Why did a wild Beast break out when I clicked Catch?</summary>
+        <p>Catch rates scale with the wild Beast's level and your Family XP for that species. When a Beast breaks out, you can send one of your own Beasts with strong type advantage and BP into a breakout battle. Winning the battle secures the catch!</p>
+      </details>
+      <details>
+        <summary>How do I get Boss Battle Passes?</summary>
+        <p>Transfer duplicate Beasts using <code>/transfer</code> to collect Type Shards. Once you reach <strong>25 shards</strong> of a single elemental type, you earn a Boss Battle Pass for that type (viewable in <code>/shards</code>).</p>
+      </details>
+      <details>
+        <summary>How does bulk /transfer protect my best Beasts?</summary>
+        <p>Radiants and Beasts on active battle cooldowns are always excluded from bulk transfers. By default, <code>/transfer</code> also protects all 6 size-record holders per species (for showcase) and any Beast with 80%+ IVs.</p>
+      </details>
+      <details>
+        <summary>Why are updates posted here instead of only in Discord?</summary>
+        <p>Wild spawns happen frequently in active channels, which can quickly push <code>/announce</code> messages out of view. This page keeps a permanent archive with dates so you never miss patch notes or events.</p>
+      </details>
+      <details>
+        <summary>How do I report a bug or suggest a new feature?</summary>
+        <p>Click the <strong>Support Server &amp; Feedback</strong> button at the top of this page to join the support server and share your feedback or bug reports.</p>
+      </details>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-header">
+        <h2>Status &amp; Roadmap</h2>
+        <p class="section-sub">Active bug tracking, ongoing improvements, and upcoming feature ideas.</p>
+      </div>
+
+      <h3 style="margin: 1.25rem 0 0.75rem; color: var(--danger);">Known Bugs</h3>
+      <div id="bugList" class="grid"></div>
+
+      <h3 style="margin: 1.75rem 0 0.75rem; color: var(--warn);">Improvements in Progress</h3>
+      <div id="improvementList" class="grid"></div>
+
+      <h3 style="margin: 1.75rem 0 0.75rem; color: var(--accent);">Planned Ideas</h3>
+      <div id="ideaList" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>HundoHunt — Text-Based Discord Bot</span>
+    <a href="https://discord.gg/YOUR_SUPPORT_SERVER_PLACEHOLDER" target="_blank" rel="noopener">Submit Feedback in Support Server</a>
+  </footer>
+
+  <script src="data/announcements.js"></script>
+  <script src="data/commands.js"></script>
+  <script src="data/bugs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+const ANNOUNCEMENTS = [
+  {
+    date: "2026-12-03",
+    tag: "Update",
+    title: "Transfer Max-Level Fix, /squad & BP-Based Counter Picks",
+    body:
+      "Fixed /transfer so max_level filtering works as expected, added /squad setup for Family XP farming, and switched both Squad and Top 25 battle suggestions to rank by BP instead of level for cross-species comparison. " +
+      "Note: Wild spawn BP shown before a breakout battle may not match the BP of the Beast you catch if you win."
+  },
+  {
+    date: "2026-12-02",
+    tag: "Update",
+    title: "/beasts Formatting & /transfer Filter Tweaks",
+    body:
+      "Updated /beasts to display size filter indicators with an emoji and use dot spacers instead of slashes. " +
+      "Expanded /transfer filters, though bulk species filtering is temporarily unsupported (one species at a time for now) and transfer wording is scheduled for a clarity pass."
+  },
+  {
+    date: "2026-12-01",
+    tag: "Feature",
+    title: "Daily UTC Catch Streaks & Tiered Egg Rewards",
+    body:
+      "Catch at least 1 Beast each UTC day (with an open egg slot) to earn a 6h egg on Days 1–9, a 6h or 12h egg starting Day 10, and a 6h, 12h, or 24h egg starting Day 30. " +
+      "Missing a UTC day resets your streak back to Day 1 (6h egg) on your next catch."
+  },
+  {
+    date: "2026-11-30",
+    tag: "Feature",
+    title: "Boss Battles Are Live!",
+    body:
+      "Transfer spare Beasts via /transfer to earn Type Shards and claim a Boss Battle Pass every 25 shards. " +
+      "Challenge heavy-hitting 2x HP Type Bosses in 6v1 showdowns to catch a Lv. 20 Boss (25+ IV floor / ~80%+ overall, 1/64 Radiant odds, and 5,000 Family XP). " +
+      "Even on defeat, you earn 500 Family XP."
+  },
+  {
+    date: "2026-11-28",
+    tag: "Feature",
+    title: "Automated Showcases Are Live!",
+    body:
+      "Showcases run 4 times a week with randomized criteria combinations. Click 'Enter the showcase' in the Showcase thread to join. " +
+      "Top 3 win single-use fast hatchers (1st: 6x, 2nd: 3x, 3rd: 2x) and enter a 30-day Showcase cooldown, while every participant receives a 6h, 12h, or 24h Egg."
+  },
+  {
+    date: "2026-11-27",
+    tag: "Feature",
+    title: "Eggs & Hatching System Introduced",
+    body:
+      "Added 6h, 12h, and 24h Eggs (up to 10 in bag). Hatched Beasts start at Lv. 20 with 25–31 IVs per stat and a 1/64 Radiant chance. " +
+      "Includes 1 permanent infinite 1x hatcher plus /eggs and /eggsettings for auto-incubation every 12h and 15-minute hatch reminders."
+  },
+  {
+    date: "2026-11-25",
+    tag: "Gameplay & Event",
+    title: "Breakout Catch Battles & Thanksgiving Boost Event",
+    body:
+      "Catches now scale with Beast level and your Family XP! When a wild Beast breaks out, send out one of your own Beasts to battle and weaken it for a capture. " +
+      "Also launched the Thanksgiving Event (10x boost for Electric & Normal types + 2x overall spawn rate)."
+  },
+  {
+    date: "2026-11-23",
+    tag: "Dev Note",
+    title: "Catch Rate Rework & Breakout Battle Preview",
+    body:
+      "Shared upcoming plans to replace guaranteed catches with Family XP + level-based catch rates and breakout battles so duplicate catches and strong counters matter."
+  },
+  {
+    date: "2026-11-21",
+    tag: "Launch",
+    title: "Welcome to HundoHunt! (Closed Testing & Water Festival)",
+    body:
+      "Opened HundoHunt testing with wild channel spawns, IVs (0–31 per stat, 186 total), BP ratings, Radiants, Family XP leveling, server leaderboards, and the weekend 10x Water Festival boost."
+  }
+];
