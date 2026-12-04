@@ -9,16 +9,12 @@ document.getElementById("announcementList").innerHTML = ANNOUNCEMENTS.map(a => `
   </article>
 `).join("");
 
-function renderCommands(filter = "") {
-  const q = filter.trim().toLowerCase();
-  const matches = COMMANDS.filter(c =>
-    c.name.toLowerCase().includes(q) ||
-    (c.category && c.category.toLowerCase().includes(q)) ||
-    c.desc.toLowerCase().includes(q) ||
-    c.options.toLowerCase().includes(q)
-  );
-  document.getElementById("cmdList").innerHTML = matches.length
-    ? matches.map(c => `
+const playerCommands = COMMANDS.filter(c => c.category !== "Admin");
+const adminCommands = COMMANDS.filter(c => c.category === "Admin");
+
+function formatCommandCards(items, emptyMessage) {
+  return items.length
+    ? items.map(c => `
       <div class="cmd-item">
         <div class="announcement-meta">
           <span class="tag">${c.category || "Player"}</span>
@@ -29,11 +25,40 @@ function renderCommands(filter = "") {
         <div class="cmd-options"><strong>Options:</strong> ${c.options}</div>
       </div>
     `).join("")
-    : `<div class="card"><p>No matching commands found.</p></div>`;
+    : `<div class="card"><p>${emptyMessage}</p></div>`;
+}
+
+function renderCommands(filter = "") {
+  const q = filter.trim().toLowerCase();
+  const matches = playerCommands.filter(c =>
+    c.name.toLowerCase().includes(q) ||
+    (c.category && c.category.toLowerCase().includes(q)) ||
+    c.desc.toLowerCase().includes(q) ||
+    c.options.toLowerCase().includes(q)
+  );
+  document.getElementById("cmdList").innerHTML = formatCommandCards(
+    matches,
+    "No matching commands found."
+  );
+}
+
+function renderAdminCommands() {
+  const toggleEl = document.getElementById("admin-commands-toggle");
+  const adminListEl = document.getElementById("admin-commands-list");
+  if (!toggleEl || !adminListEl) return;
+
+  const isChecked = toggleEl.checked;
+  adminListEl.classList.toggle("hidden", !isChecked);
+  adminListEl.innerHTML = isChecked
+    ? formatCommandCards(adminCommands, "No admin commands available.")
+    : "";
 }
 
 document.getElementById("cmdSearch").addEventListener("input", e => renderCommands(e.target.value));
+document.getElementById("admin-commands-toggle")?.addEventListener("change", renderAdminCommands);
+
 renderCommands();
+renderAdminCommands();
 
 function renderRoadmapCards(items, targetId) {
   document.getElementById(targetId).innerHTML = items.length
