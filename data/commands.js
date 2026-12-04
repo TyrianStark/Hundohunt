@@ -96,11 +96,11 @@ const COMMANDS = [
   {
     name: "/eggsettings",
     category: "Eggs",
-    desc: "Configure auto-hatching and egg hatch tag notifications.",
+    desc: "Configure auto-hatching and egg hatch notifications in DM.",
     options:
       "auto_incubate (optional): Automatically place an Egg into your empty 1x infinite hatcher every 12h — On (Default) or Off • " +
       "egg_order (optional): Which Egg to auto-incubate first when Auto-Incubate is On — Shortest Duration First (6h -> 12h -> 24h) (Default) or Longest Duration First (24h -> 12h -> 6h) • " +
-      "hatch_notifications (optional): Tag you when an Egg is ready to claim — On (Default) or Off."
+      "hatch_notifications (optional): DM you when an Egg is ready to claim — On (Default) or Off."
   },
   {
     name: "/transfer",
