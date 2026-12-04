@@ -128,3 +128,22 @@ function renderRoadmapCards(items, targetId) {
 renderRoadmapCards(ROADMAP.bugs, "bugList");
 renderRoadmapCards(ROADMAP.improvements, "improvementList");
 renderRoadmapCards(ROADMAP.ideas, "ideaList");
+
+const poolBoxes = document.querySelectorAll("details.pool-box");
+
+poolBoxes.forEach(box => {
+  box.addEventListener("toggle", () => {
+    if (!box.open) return;
+    poolBoxes.forEach(other => {
+      if (other !== box) other.open = false;
+    });
+  });
+});
+
+document.addEventListener("click", event => {
+  poolBoxes.forEach(box => {
+    if (box.open && !box.contains(event.target)) {
+      box.open = false;
+    }
+  });
+});
