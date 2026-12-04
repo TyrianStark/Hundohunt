@@ -125,7 +125,29 @@
             <li>Use <code>/transfer</code> on spare Beasts to earn Type Shards (mono-type gives 100% of that type; dual-type rolls 50/50).</li>
             <li>Every <strong>25 shards</strong> of a type mints a <strong>Boss Battle Pass</strong> (check progress with <code>/shards</code>).</li>
             <li>Challenge heavy-hitting <strong>2x HP Type Bosses</strong> with your top 6 Beasts.</li>
-            <li><strong>Victory:</strong> Catch the Boss at <strong>Lv. 20</strong> with a <strong>25+ IV floor (~80%+)</strong>, <strong>1/64 Radiant rate</strong>, and <strong>5,000 Family XP</strong> (500 Family XP on defeat).</li>
+            <li><strong>Victory:</strong> Catch the Boss at <strong>Lv. 20</strong> with a <strong>25+ IV floor (~80%+)</strong>, <strong>1/64 Radiant rate</strong>, and <strong>5,000 Family XP</strong> (500 Family XP on defeat, plus a 6h Egg consolation if you deal 75%+ damage and lose).</li>
+            <li><strong>Boss Pools by Type:</strong>
+              <ul>
+                <li><strong>Normal:</strong> Snorlax, Kangaskhan, Tauros, Chansey</li>
+                <li><strong>Fire:</strong> Charizard, Arcanine, Ninetales, Flareon, Magmar</li>
+                <li><strong>Water:</strong> Blastoise, Gyarados, Lapras, Vaporeon</li>
+                <li><strong>Electric:</strong> Electabuzz, Jolteon, Raichu, Magneton</li>
+                <li><strong>Grass:</strong> Venusaur, Exeggutor, Victreebel, Tangela, Vileplume</li>
+                <li><strong>Ice:</strong> Lapras, Cloyster, Jynx, Dewgong</li>
+                <li><strong>Fighting:</strong> Machamp, Hitmonlee, Hitmonchan, Poliwrath, Primeape</li>
+                <li><strong>Poison:</strong> Venusaur, Nidoking, Nidoqueen, Tentacruel</li>
+                <li><strong>Ground:</strong> Rhydon, Nidoqueen, Nidoking, Golem</li>
+                <li><strong>Flying:</strong> Dragonite, Gyarados, Charizard, Aerodactyl</li>
+                <li><strong>Psychic:</strong> Alakazam, Exeggutor, Starmie, Mr. Mime</li>
+                <li><strong>Bug:</strong> Scyther, Pinsir, Venomoth</li>
+                <li><strong>Rock:</strong> Aerodactyl, Omastar, Kabutops, Golem</li>
+                <li><strong>Ghost:</strong> Gengar</li>
+                <li><strong>Dragon:</strong> Dragonite</li>
+                <li><strong>Dark:</strong> Gyarados, Gengar</li>
+                <li><strong>Steel:</strong> Magneton</li>
+                <li><strong>Fairy:</strong> Clefable, Mr. Mime, Wigglytuff</li>
+              </ul>
+            </li>
           </ul>
         </div>
       </div>
@@ -135,10 +157,19 @@
     <section id="commands">
       <div class="section-header">
         <h2>Slash Commands</h2>
-        <p class="section-sub">Search by command name, option, cog, or feature.</p>
+        <p class="section-sub">Filter by category or toggle Admin commands when configuring your server.</p>
       </div>
-      <input id="cmdSearch" class="search-bar" type="search" placeholder="Search commands or options (e.g., setspawn, leaderboard, transfer, squad)..." />
-      <div id="cmdList" class="cmd-list"></div>
+      <div id="command-filters" class="filter-bar"></div>
+      <div id="commands-list" class="commands-list"></div>
+
+      <div class="admin-toggle-bar">
+        <label class="switch-label">
+          <input type="checkbox" id="admin-commands-toggle" />
+          <span class="switch-slider"></span>
+          <span>Show Admin Commands</span>
+        </label>
+      </div>
+      <div id="admin-commands-list" class="commands-list hidden"></div>
     </section>
 
     <!-- FAQ -->
