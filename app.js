@@ -1,17 +1,3 @@
-document.getElementById("announcementList").innerHTML = ANNOUNCEMENTS.map(a => `
-  <article class="card">
-    <div class="announcement-meta">
-      <span class="tag">${a.tag}</span>
-      <span>${a.date}</span>
-    </div>
-    <h3>${a.title}</h3>
-    <p>${a.body}</p>
-  </article>
-`).join("");
-
-const playerCommands = COMMANDS.filter(c => c.category !== "Admin");
-const adminCommands = COMMANDS.filter(c => c.category === "Admin");
-
 function escapeHtml(str = "") {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -19,6 +5,75 @@ function escapeHtml(str = "") {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
+const ANNOUNCEMENTS_PER_PAGE = 5;
+let currentAnnouncementPage = 1;
+
+function renderAnnouncements(page = 1) {
+  const listEl = document.getElementById("announcementList");
+  const pagerEl = document.getElementById("announcementPager");
+  if (!listEl) return;
+
+  const totalItems = Array.isArray(ANNOUNCEMENTS) ? ANNOUNCEMENTS.length : 0;
+  const totalPages = Math.max(1, Math.ceil(totalItems / ANNOUNCEMENTS_PER_PAGE));
+  currentAnnouncementPage = Math.min(Math.max(1, page), totalPages);
+
+  if (totalItems === 0) {
+    listEl.innerHTML = `<div class="card"><p>No announcements posted yet.</p></div>`;
+    if (pagerEl) pagerEl.innerHTML = "";
+    return;
+  }
+
+  const startIdx = (currentAnnouncementPage - 1) * ANNOUNCEMENTS_PER_PAGE;
+  const pageItems = ANNOUNCEMENTS.slice(startIdx, startIdx + ANNOUNCEMENTS_PER_PAGE);
+
+  listEl.innerHTML = pageItems.map(a => `
+    <article class="card">
+      <div class="announcement-meta">
+        <span class="tag">${escapeHtml(a.tag)}</span>
+        <span>${escapeHtml(a.date)}</span>
+      </div>
+      <h3>${escapeHtml(a.title)}</h3>
+      <p>${escapeHtml(a.body)}</p>
+    </article>
+  `).join("");
+
+  if (!pagerEl) return;
+
+  if (totalPages <= 1) {
+    pagerEl.innerHTML = "";
+    return;
+  }
+
+  pagerEl.innerHTML = `
+    <div class="pager-controls">
+      <button type="button" class="pager-btn" id="prevAnnouncementPage" ${currentAnnouncementPage === 1 ? "disabled" : ""}>
+        Previous
+      </button>
+      <span class="pager-status">
+        Page ${currentAnnouncementPage} of ${totalPages}
+      </span>
+      <button type="button" class="pager-btn" id="nextAnnouncementPage" ${currentAnnouncementPage === totalPages ? "disabled" : ""}>
+        Next
+      </button>
+    </div>
+  `;
+
+  document.getElementById("prevAnnouncementPage")?.addEventListener("click", () => {
+    renderAnnouncements(currentAnnouncementPage - 1);
+    listEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("nextAnnouncementPage")?.addEventListener("click", () => {
+    renderAnnouncements(currentAnnouncementPage + 1);
+    listEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
+
+renderAnnouncements(1);
+
+const playerCommands = COMMANDS.filter(c => c.category !== "Admin");
+const adminCommands = COMMANDS.filter(c => c.category === "Admin");
 
 function renderOptionsBlock(optionsStr) {
   if (!optionsStr || optionsStr.trim().toLowerCase() === "none") {
@@ -112,14 +167,17 @@ renderCommands();
 renderAdminCommands();
 
 function renderRoadmapCards(items, targetId) {
-  document.getElementById(targetId).innerHTML = items.length
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl) return;
+
+  targetEl.innerHTML = items.length
     ? items.map(item => `
       <div class="card">
         <div class="announcement-meta">
-          <span class="tag ${item.style}">${item.badge}</span>
+          <span class="tag ${item.style}">${escapeHtml(item.badge)}</span>
         </div>
-        <h3>${item.title}</h3>
-        <p>${item.desc}</p>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.desc)}</p>
       </div>
     `).join("")
     : `<div class="card"><p>Nothing listed here right now.</p></div>`;
