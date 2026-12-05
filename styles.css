@@ -510,3 +510,41 @@ footer {
 .boss-dark { color: #94a3b8; }
 .boss-steel { color: #cbd5e1; }
 .boss-fairy { color: #f9a8d4; }
+
+.pager-wrap {
+  margin-top: 1rem;
+}
+
+.pager-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pager-status {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.pager-btn {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f3f6fb;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.pager-btn:hover:not(:disabled) {
+  background: rgba(79, 140, 255, 0.2);
+  border-color: #4f8cff;
+}
+
+.pager-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
