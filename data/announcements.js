@@ -1,5 +1,15 @@
 const ANNOUNCEMENTS = [
   {
+    date: "2026-12-06",
+    tag: "Update",
+    title: "Catch XP Curve, Boss Battles, /collection & /beasts Navigation",
+    body:
+      "1. Catch XP Curve: Rebalanced wild catch XP to scale non-linearly from 10 XP (Lv. 1) up to 1,000 XP (Lv. 50) so high-level wild catches carry stronger progression value. " +
+      "2. Boss Battles: Added round-by-round battle commentary tracking each of your 6 Beasts across the encounter instead of a flat 5-second 6v1 recap. " +
+      "3. New /collection Command: Added species collection tracking for both standard and radiant dexes, including In Box / Past status badges and filtering options. " +
+      "4. /beasts Navigation: Added low-to-high and high-to-low level sorting along with an optional minimum species ID filter."
+  },
+  {
     date: "2026-12-03",
     tag: "Update",
     title: "Transfer Max-Level Fix, /squad & BP-Based Counter Picks",
