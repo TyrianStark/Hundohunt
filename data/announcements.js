@@ -1,5 +1,25 @@
 const ANNOUNCEMENTS = [
   {
+    date: "2026-12-12",
+    tag: "Update",
+    title: "Smarter Showcases, Spawn Channel Cleanup, /spawnstats & /transfer",
+    body:
+      "Smarter Showcases: Updated showcase ranking (score -> higher BP -> earliest submission time) and relaxed new showcase restrictions while the Beast pool grows. " +
+      "Faster Spawn Cleanup & Longer Spawns: Increased spawn duration, tuned auto-cleanup to keep the 15 most recent spawns and sweep old expired spawns after 15 minutes, and adjusted egg drop rates from breakout battles. " +
+      "Added /spawnstats: Check spawn history, recent activity, and spawn rate stats for a Beast species in the server. " +
+      "Improved /transfer: Added pagination for 15+ species and always displays your active filter conditions before transferring."
+  },
+  {
+    date: "2026-12-09",
+    tag: "Update",
+    title: "More Eggs, Boss Commentary Fix & Smarter /evolvable",
+    body:
+      "Boss Battle Commentary: Fixed round-by-round boss battle commentary so encounters run cleanly. " +
+      "More Eggs: Added more ways to earn eggs, including bonus egg rewards from catching random wild spawns. " +
+      "Smarter /evolvable: Added exclude_size_records (default True to protect size records), exclude_radiant (default True), custom Beast # ID exclude lists, filter-scoped Evolve All, and pagination for long lists. " +
+      "QOL Updates: Applied minor fixes and polish across the bot."
+  },
+  {
     date: "2026-12-06",
     tag: "Update",
     title: "Catch XP Curve, Boss Battles, /collection & /beasts Navigation",
