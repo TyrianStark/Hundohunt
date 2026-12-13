@@ -1,7 +1,7 @@
 const ROADMAP = {
   /*
   bugs: [
-    {
+    { 
       badge: "Tracking",
       style: "bug",
       title: "Active Bug List Placeholder",
