@@ -1,14 +1,5 @@
 const ROADMAP = {
-  /*
-  bugs: [
-    { 
-      badge: "Tracking",
-      style: "bug",
-      title: "Active Bug List Placeholder",
-      desc: "Add any active bugs reported during testing here so players know what is already being fixed."
-    }
-  ],
-  */
+  bugs: [],
   improvements: [
     {
       badge: "Planned Improvement",
