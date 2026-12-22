@@ -1,5 +1,15 @@
 const ANNOUNCEMENTS = [
   {
+    date: "2026-12-21",
+    tag: "Update",
+    title: "Scaled Bosses & 4-Bucket Counters, Smarter /beasts & /inspect, Battle Recovery & Spawn Cleanup",
+    body:
+      "Boss Battles & Counters: Scaled boss levels now match your Beasts instead of a flat Lv. 50, and the 4-bucket counter picker (up to 100 picks) groups counters into 4 buckets of up to 25 to make lower-level picks easier. " +
+      "/beasts, Collection & Transfers: Added sorting by IV, BP, level, or species ID (asc/desc), catch-source filters, species autocomplete/IDs, species-count sorting, evolution-ready indicators, min/max family XP in family view, independent Radiant pairing (e.g., with Missing), and selective transfers keeping one Beast ID (e.g., all Psyduck except #341). " +
+      "/inspect, Catch/Hatch & Recovery: Added battle/showcase cooldowns, size records, and a direct Transfer button to /inspect; added instant Inspect and Quick Evolve on catch/hatch messages (note: /evolvable is still safer for protecting size records); added re-click Catch to resume interrupted breakout battles before despawn plus a Yes/No guard for pending battles. " +
+      "Eggs, Leaderboards & Spawns: Streamlined /eggs claim-and-incubate flow, paginated leaderboards up to Top 100 with fixed totals/unique counts and Type leaderboards, finalized 5-minute / 5-spawn cleanup with a more detailed /spawnstat, and fixed Eevee evolution preview names while preserving species ID ordering after evolving."
+  },
+  {
     date: "2026-12-12",
     tag: "Update",
     title: "Smarter Showcases, Spawn Channel Cleanup, /spawnstats & /transfer",
