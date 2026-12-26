@@ -1,5 +1,15 @@
 const ANNOUNCEMENTS = [
   {
+    date: "2026-12-26",
+    tag: "Update",
+    title: "Squad Counter Picker, Saved Species Limits, /collection Sorting & /inspect Polish",
+    body:
+      "Boss Battle Counter Picker: Pull counters from your Squad alongside the 4 counter buckets—mix and match across all 5 menus when building your 6-Beast team. Set Max / Species now persists your preference per profile (default 6) and can still be adjusted anytime before a battle. " +
+      "/collection Upgrades: Added sorting by Box Count and Family XP with clean count and XP displays on those views. " +
+      "/records Accuracy: Fixed overall record stats to reflect your true totals instead of only what is currently in your box. " +
+      "/inspect & /rename Polish: Split evolutions display ??? on the button, transfers run directly from the inspect view, and parameters now use beast_num (your Beast #, not the species ID)."
+  },
+  {
     date: "2026-12-21",
     tag: "Update",
     title: "Scaled Bosses & 4-Bucket Counters, Smarter /beasts & /inspect, Battle Recovery & Spawn Cleanup",
