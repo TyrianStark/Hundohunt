@@ -58,14 +58,14 @@ const COMMANDS = [
     category: "Collection",
     desc: "Inspect exact IVs, combat stats, nature, and size details for one of your Beasts.",
     options:
-      "beast_id (required): The Beast ID number shown on your catch card or /beasts list."
+      "beast_num (required): The Beast # shown on your catch card or /beasts list."
   },
   {
     name: "/rename",
     category: "Collection",
     desc: "Give one of your Beasts a custom nickname, or leave blank to reset to its default species name.",
     options:
-      "beast_id (required): The Beast ID number shown on your catch card or /beasts list • " +
+      "beast_num (required): The Beast # shown on your catch card or /beasts list • " +
       "nickname (optional): New nickname (2–24 characters), or omit to reset."
   },
   {
@@ -107,7 +107,7 @@ const COMMANDS = [
     category: "Progression",
     desc: "Transfer Beasts for Type Shards (25 shards of a type auto-mints 1 Lv. 50 Type Boss Pass). Radiants and active cooldowns are always protected.",
     options:
-      "ids (optional): Specific Beast IDs to transfer (e.g., '12 15 18' or '12, 15, 18') • " +
+      "ids (optional): Specific Beast # to transfer (e.g., '12 15 18' or '12, 15, 18') • " +
       "species (optional): Species name or ID to bulk-select (e.g., 'Ditto') • " +
       "max_level (optional): Only select Beasts at or below this level • " +
       "exclude_size_records (optional): Keep smallest/biggest/tallest/shortest/heaviest/lightest per species (Default: True) • " +
